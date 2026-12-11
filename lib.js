@@ -6,7 +6,8 @@
   function fin(x) { return typeof x === 'number' && isFinite(x); }
   var INF = Infinity;
   function bad(m) { return { ok: false, reason: m }; }
-  function rnd(v) { var r = Math.round(v * 1e6) / 1e6; return Object.is(r, -0) ? 0 : r; }
+  // Display helper: one typographic minus everywhere, so a printed set never mixes '-' with '−'.
+  function rnd(v) { var r = Math.round(v * 1e6) / 1e6; if (Object.is(r, -0)) r = 0; return String(r).replace('-', '−'); }
   // interval: {lo, hi, loIn, hiIn}; sets are arrays of intervals, sorted and merged
   function iv(lo, hi, loIn, hiIn) { return { lo: lo, hi: hi, loIn: !!loIn, hiIn: !!hiIn }; }
   function empty(i) { return i.lo > i.hi || (i.lo === i.hi && !(i.loIn && i.hiIn)); }
